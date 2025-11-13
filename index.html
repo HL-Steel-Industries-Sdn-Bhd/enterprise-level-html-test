@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HL Steel Industries - Environmental Transparency</title>
+  <style>
+    body {
+      font-family: "Arial", sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: #f8f8f8;
+    }
+    a { text-decoration: none; color: #0077cc; }
+    ul { list-style: none; padding: 0; margin: 0; }
+
+    header {
+      background-color: #004080;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+    }
+    header .logo { font-size: 1.5em; font-weight: bold; }
+    nav ul { display: flex; gap: 20px; }
+
+    main {
+      display: flex;
+      flex: 1;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    article {
+      flex: 3;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    article h1, article h2, article h3 { color: #004080; }
+    article img { max-width: 100%; height: auto; margin: 10px 0; border-radius: 5px; }
+
+    aside {
+      flex: 1;
+      background-color: #e0f0ff;
+      padding: 20px;
+      border-radius: 10px;
+      height: fit-content;
+      overflow: hidden;
+      position: relative;
+    }
+    aside h3 { margin-top: 0; }
+    .notice {
+      position: absolute;
+      top: 0;
+      animation: scrollNotice 15s linear infinite;
+    }
+    .notice img {
+      width: 100%;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    @keyframes scrollNotice {
+      0% { top: 0; }
+      100% { top: -100%; } /* 调整根据公告数量 */
+    }
+
+    footer {
+      background-color: #004080;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: auto;
+    }
+
+    button {
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover { background-color: #005999; }
+
+    form input, form textarea {
+      display: block;
+      width: 100%;
+      padding: 6px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    /* 轮播样式 */
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      height: 200px;
+      border-radius: 5px;
+      margin: 10px 0;
+    }
+    .carousel img {
+      position: absolute;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .carousel img.active { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">HL Steel Industries</div>
+    <nav>
+      <ul>
+        <li><a href="#">首页</a></li>
+        <li><a href="#">公司简介</a></li>
+        <li><a href="#">环保透明</a></li>
+        <li><a href="#">联系我们</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h1>环境透明（Environmental Transparency）</h1>
+      <p>HL Steel Industries 致力于环境保护与可持续发展。我们定期公开排放数据、环保措施以及公司政策，确保对社会和客户完全透明。</p>
+
+      <h2>Environmental Policy</h2>
+      <p>我们的环保政策包括废料管理、节能措施以及绿色生产流程。</p>
+
+      <!-- 图片轮播 -->
+      <div class="carousel" id="carousel">
+        <img src="https://via.placeholder.com/600x200?text=环保图片1" class="active">
+        <img src="https://via.placeholder.com/600x200?text=环保图片2">
+        <img src="https://via.placeholder.com/600x200?text=环保图片3">
+      </div>
+
+      <h3>分享你的环保成果</h3>
+      <form id="envForm">
+        <input type="text" name="name" placeholder="姓名" required>
+        <textarea name="description" rows="3" placeholder="上传你的环保成果描述"></textarea>
+        <button type="submit">提交</button>
+      </form>
+
+      <button id="alertBtn">点击显示提示</button>
+    </article>
+
+    <aside>
+      <h3>公告栏 / Bounty Task</h3>
+      <div class="notice">
+        <img src="https://via.placeholder.com/490x453?text=图片1" alt="公告1">
+        <p>任务 1: 提交环保图片，获得奖励 50 MPM Point。</p>
+        <img src="https://via.placeholder.com/490x453?text=图片2" alt="公告2">
+        <p>任务 2: 提交环保图片，获得奖励 50 MPM Point。</p>
+        <img src="https://via.placeholder.com/490x453?text=图片3" alt="公告3">
+        <p>任务 3: 提交环保图片，获得奖励 50 MPM Point。</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    &copy; 2025 HL Steel Industries Sdn. Bhd. 版权所有
+  </footer>
+
+  <script>
+    // 表单提交
+    document.getElementById('envForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('环保成果已提交，谢谢你的参与！');
+    });
+
+    // 按钮点击
+    document.getElementById('alertBtn').addEventListener('click', () => {
+      alert('感谢关注我们的环保项目！');
+    });
+
+    // 图片轮播
+    const carouselImages = document.querySelectorAll('#carousel img');
+    let currentIndex = 0;
+    setInterval(() => {
+      carouselImages[currentIndex].classList.remove('active');
+      currentIndex = (currentIndex + 1) % carouselImages.length;
+      carouselImages[currentIndex].classList.add('active');
+    }, 3000); // 每3秒切换
+  </script>
+</body>
+</html>
